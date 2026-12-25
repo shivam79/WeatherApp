@@ -1,6 +1,6 @@
 # WeatherApp
 
-A .NET 8 and React/Vite application that reads historical Dallas weather dates, fetches Open-Meteo data, caches JSON responses, and displays the results.
+A .NET 8 API with React/Vite and Angular UIs that reads historical Dallas weather dates, fetches Open-Meteo data, caches JSON responses, and displays the results.
 
 ## Prerequisites
 
@@ -27,12 +27,25 @@ npm run dev
 
 Open `http://localhost:5173`. Vite proxies `/api` requests to the backend.
 
+## Run the Angular UI
+
+Start the backend as above, then in a separate terminal:
+
+```powershell
+cd WeatherApp.Angular
+npm install
+npm start
+```
+
+Open `http://localhost:4200`. The Angular dev server proxies `/api` requests to the backend. Click a column header to sort by that column; click it again to reverse the sort order. Use the date inputs to filter inclusively by date range; the From date cannot be later than To, and To cannot be earlier than From. The minimum-temperature filter and row details are also available.
+
 ## Build and test
 
 ```powershell
 dotnet build WeatherApp.slnx
 dotnet test WeatherApp.slnx
 npm run build --prefix WeatherApp.Ui
+npm run build --prefix WeatherApp.Angular
 ```
 
 ## Assumptions

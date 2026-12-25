@@ -1,0 +1,118 @@
+<main class="weather-app">
+  <header>
+    <p class="eyebrow">Dallas, Texas</p>
+    <h1>Historical weather</h1>
+    <p class="subtitle">Daily observations from Open-Meteo</p>
+  </header>
+
+  <section class="filters" aria-label="Weather filters">
+    <label>
+      From
+      <input
+        #fromDateInput
+        type="date"
+        aria-label="Start date"
+        [max]="endDate() || null"
+        [value]="startDate()"
+        (input)="setStartDate(fromDateInput.value, fromDateInput)"
+      />
+    </label>
+    <label>
+      To
+      <input
+        #toDateInput
+        type="date"
+        aria-label="End date"
+        [min]="startDate() || null"
+        [value]="endDate()"
+        (input)="setEndDate(toDateInput.value, toDateInput)"
+      />
+    </label>
+    <label>
+      Minimum temperature (°C)
+      <input
+        type="number"
+        placeholder="Any"
+        [ngModel]="minimumTemperature()"
+        (ngModelChange)="minimumTemperature.set($event)"
+      />
+    </label>
+  </section>
+
+  @if (loading()) {
+    <div class="state" role="status">Loading weather data...</div>
+  } @else if (error()) {
+    <div class="state error" role="alert">Error: {{ error() }}</div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th [attr.aria-sort]="sortColumn() === 'date' ? (sortDirection() === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="sort-button" (click)="sortBy('date')">
+                Date <span aria-hidden="true">{{ sortIndicator('date') }}</span>
+              </button>
+            </th>
+            <th [attr.aria-sort]="sortColumn() === 'minTemperature' ? (sortDirection() === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="sort-button" (click)="sortBy('minTemperature')">
+                Min temp <span aria-hidden="true">{{ sortIndicator('minTemperature') }}</span>
+              </button>
+            </th>
+            <th [attr.aria-sort]="sortColumn() === 'maxTemperature' ? (sortDirection() === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="sort-button" (click)="sortBy('maxTemperature')">
+                Max temp <span aria-hidden="true">{{ sortIndicator('maxTemperature') }}</span>
+              </button>
+            </th>
+            <th [attr.aria-sort]="sortColumn() === 'precipitation' ? (sortDirection() === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="sort-button" (click)="sortBy('precipitation')">
+                Precipitation <span aria-hidden="true">{{ sortIndicator('precipitation') }}</span>
+              </button>
+            </th>
+            <th [attr.aria-sort]="sortColumn() === 'status' ? (sortDirection() === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="sort-button" (click)="sortBy('status')">
+                Status <span aria-hidden="true">{{ sortIndicator('status') }}</span>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of visibleWeather(); track $index) {
+            <tr
+              [class.selected]="selected() === entry"
+              (click)="selected.set(entry)"
+              (keydown.enter)="selected.set(entry)"
+              tabindex="0"
+            >
+              <td>{{ entry.date }}</td>
+              <td>{{ formatTemperature(entry.minTemperature) }}</td>
+              <td>{{ formatTemperature(entry.maxTemperature) }}</td>
+              <td>{{ formatPrecipitation(entry.precipitation) }}</td>
+              <td>
+                <span class="badge" [class.bad]="entry.status === 'Error'" [class.ok]="entry.status !== 'Error'">
+                  {{ entry.status }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="empty">No entries match the current filters.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (selected(); as entry) {
+      <aside class="details" aria-live="polite">
+        <div>
+          <p class="eyebrow">Selected date</p>
+          <h2>{{ entry.date }}</h2>
+        </div>
+        @if (entry.errorMessage) {
+          <p class="detail-error">{{ entry.errorMessage }}</p>
+        } @else {
+          <p>Daily high and low temperatures, plus total precipitation, from Open-Meteo.</p>
+        }
+        <button type="button" class="close-button" (click)="selected.set(null)">Close</button>
+      </aside>
+    }
+  }
+</main>
