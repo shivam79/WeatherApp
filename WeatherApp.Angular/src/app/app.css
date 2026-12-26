@@ -7,7 +7,7 @@ h2, p { margin: 0; }
 .subtitle { margin-top: 10px; color: #64748b; }
 .filters { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
 .filters label { display: flex; flex-direction: column; gap: 6px; color: #334155; font-size: .85rem; font-weight: 700; }
-.filters input { min-width: 180px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; padding: 9px 10px; }
+.filters input, .filters select { min-width: 180px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; padding: 9px 10px; }
 .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 14px 16px; border-bottom: 1px solid #eef2f7; text-align: left; }

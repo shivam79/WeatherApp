@@ -1,6 +1,6 @@
 # Angular weather UI
 
-Standalone Angular UI for the WeatherApp API. It provides the same weather table and row details as the React UI, with sortable column headers and date-range and minimum-temperature filters.
+Standalone Angular UI for the WeatherApp API. It provides the same weather table and row details as the React UI, with sortable column headers and date-range, minimum-temperature, and status filters.
 
 ## Run
 

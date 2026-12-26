@@ -19,6 +19,7 @@ type SortColumn =
   | 'precipitation'
   | 'status';
 type SortDirection = 'asc' | 'desc';
+type StatusFilter = 'all' | 'success' | 'error';
 
 @Component({
   imports: [FormsModule],
@@ -37,6 +38,7 @@ export class App {
   protected readonly startDate = signal('');
   protected readonly endDate = signal('');
   protected readonly minimumTemperature = signal('');
+  protected readonly statusFilter = signal<StatusFilter>('all');
   protected readonly selected = signal<WeatherEntry | null>(null);
 
   protected readonly visibleWeather = computed(() => {
@@ -44,11 +46,16 @@ export class App {
     const end = this.endDate();
     const temperature = this.minimumTemperature();
     const threshold = temperature === '' ? null : Number(temperature);
+    const status = this.statusFilter();
     const column = this.sortColumn();
     const direction = this.sortDirection();
 
     return this.weather()
       .filter((entry) => {
+        if (status !== 'all' && entry.status.toLowerCase() !== status) {
+          return false;
+        }
+
         const hasIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(entry.date);
         if (hasIsoDate && ((start && entry.date < start) || (end && entry.date > end))) {
           return false;
@@ -97,6 +104,12 @@ export class App {
       return;
     }
     this.endDate.set(date);
+  }
+
+  protected setStatusFilter(status: string): void {
+    if (status === 'all' || status === 'success' || status === 'error') {
+      this.statusFilter.set(status);
+    }
   }
 
   protected sortIndicator(column: SortColumn): string {
